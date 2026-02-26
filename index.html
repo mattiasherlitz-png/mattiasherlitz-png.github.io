@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IBM Stafettvasan Agent</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- IBM Plex Sans -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<main class="page">
+  <section class="layout">
+
+    <!-- Chat shell only -->
+    <section class="chat-shell">
+      <header class="chat-header">
+        IBM Stafettvasan Agent
+      </header>
+
+      <div id="chat-container" class="chat-body"></div>
+    </section>
+
+  </section>
+</main>
+
+<script>
+  window.wxOConfiguration = {
+    orchestrationID: "c04cc357ead341f594d5a24261d89da2_67a7417e-634d-4db0-ad64-82e02daed51d",
+    hostURL: "https://eu-de.watson-orchestrate.cloud.ibm.com",
+    deploymentPlatform: "ibmcloud",
+    crn: "crn:v1:bluemix:public:watsonx-orchestrate:eu-de:a/c04cc357ead341f594d5a24261d89da2:67a7417e-634d-4db0-ad64-82e02daed51d::",
+    chatOptions: {
+      agentId: "15c21089-670e-4899-8020-6141151182c8"
+    },
+    layout: {
+      form: "custom",
+      customElement: document.getElementById("chat-container"),
+      showOrchestrateHeader: false
+    }
+  };
+
+  setTimeout(function () {
+    const script = document.createElement("script");
+    script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+    script.addEventListener("load", function () {
+      wxoLoader.init();
+    });
+    document.head.appendChild(script);
+  }, 0);
+</script>
+
+</body>
+</html>

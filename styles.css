@@ -1,0 +1,116 @@
+:root {
+  --ibm-blue: #0f62fe;
+  --ibm-gray-10: #f4f4f4;
+  --ibm-gray-20: #e0e0e0;
+  --ibm-gray-80: #393939;
+  --ibm-gray-100: #161616;
+  --ibm-white: #ffffff;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(15, 98, 254, 0.12) 0%,
+      var(--ibm-gray-10) 240px
+    );
+}
+
+/* Page centering */
+.page {
+  min-height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px;
+  box-sizing: border-box;
+}
+
+/* Single-column layout */
+.layout {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* Chat container */
+.chat-shell {
+  width: 100%;
+  max-width: 720px;
+  height: min(90vh, 840px);
+  background-color: var(--ibm-white);
+  border: 1px solid var(--ibm-gray-20);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.chat-header {
+  padding: 56px 32px 40px;
+  font-size: 26px;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ibm-gray-100);
+  border-bottom: 1px solid var(--ibm-gray-20);
+  position: relative;
+}
+
+/* IBM blue accent bar */
+.chat-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background-color: var(--ibm-blue);
+}
+
+/* Chat body */
+.chat-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.chat-body > * {
+  width: 100%;
+  height: 100%;
+}
+
+/* -------- Tablet -------- */
+@media (max-width: 900px) {
+  .page {
+    padding: 24px;
+  }
+
+  .chat-header {
+    font-size: 24px;
+    padding: 48px 24px 36px;
+  }
+}
+
+/* -------- Mobile -------- */
+@media (max-width: 600px) {
+  .page {
+    padding: 0;
+  }
+
+  .layout {
+    max-width: none;
+  }
+
+  .chat-shell {
+    height: 100vh;
+    border: none;
+  }
+
+  .chat-header {
+    font-size: 20px;
+    padding: 40px 16px 28px;
+  }
+}
